@@ -4,11 +4,164 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productos</title>
+    <link rel="stylesheet" href="estilos_index.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        /* ====== ESTILOS GENERALES ====== */
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f5fdfd;
+    color: #024b54;
+    margin: 0;
+    padding: 0;
+}
+
+/* ====== MENÚ LATERAL ====== */
+.conmenu {
+    width: 230px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: #c2f1f4; /* Aguamarina claro */
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item {
+    text-decoration: none;
+    color: #015963;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.item:hover {
+    background-color: #a2ebef;
+    color: #00363d;
+}
+
+/* ====== CONTENIDO PRINCIPAL ====== */
+.contenido {
+    margin-left: 260px;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ====== FORMULARIO ====== */
+form {
+    background-color: #e9fcfd;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+form h2 {
+    color: #024b54;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #01484e;
+}
+
+.form-control, 
+.form-select {
+    border: 1px solid #b3e6ea;
+    border-radius: 6px;
+}
+
+.btn-success {
+    background-color: #03a9b1; /* Aguamarina principal */
+    border: none;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: #028f96;
+}
+
+/* ====== TABLA DE PRODUCTOS ====== */
+.table {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.table thead {
+    background-color: #a2ebef;
+    color: #024b54;
+    font-weight: 600;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.btn-warning {
+    background-color: #ffb84d;
+    border: none;
+}
+
+.btn-warning:hover {
+    background-color: #ff9900;
+}
+
+.btn-danger {
+    background-color: #ff6666;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #e63939;
+}
+
+/* ====== ALERTAS ====== */
+.alert {
+    width: 80%;
+    margin: 20px auto;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+    .conmenu {
+        position: relative;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .contenido {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+    </style>
 </head>
 <body>
     <?php include 'menu.php'; ?>
-    <div class="container contenido">
+    <div class="contenido">
         <div style="margin: 20px;">
             <h2>Registrar Producto</h2>
             <form action="regpro.php" method="POST">
